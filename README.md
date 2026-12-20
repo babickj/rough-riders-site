@@ -144,3 +144,6 @@ Run `supabase/014_tryout_days.sql` once (after 010). On the Tryouts tab, open a 
 2. Supabase: **Authentication > Sign In / Providers > Google**, turn it on, paste the Client ID and Client Secret, save.
 3. Supabase: **Authentication > URL Configuration**: Site URL = the site's address; add `https://<site>/**` under Redirect URLs.
 The "Continue with Google" button appears on the sign-in page by itself once Google is turned on. Logins still need an admin to add the person (or approve their request); with "Allow new users to sign up" off, an unknown Google account is refused with a friendly message.
+
+### 16. Public player stats
+Run `supabase/015_public_stats.sql` once (after 013). Player names, the roster, player pages and every player's game stats become public. Photos and videos need a team login: Team-tagged ones for any signed-in team member, clips of one player for coaches and that player's family. Coach notes, write-ups, measurements, tryouts and recruiting stay private. High school rosters still stay hidden until their posting time.

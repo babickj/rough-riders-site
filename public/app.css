@@ -434,3 +434,4 @@ body.no-select,body.no-select *{user-select:none;-webkit-user-select:none}
 .si-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
 .si-or::before,.si-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .authbox .google-btn{align-self:stretch;min-height:48px;font-size:16px}
+body:not(.stats-players) .stat-players{display:none!important}

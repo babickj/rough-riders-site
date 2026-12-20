@@ -28,8 +28,8 @@
   <a href="#me" data-v="me" id="nav-me" class="mine-only">My page</a>
   <a href="#live" data-v="live">Live</a>
   <a href="#stats" data-v="stats">Stats</a>
-  <a href="#roster" data-v="roster" class="member-only">Roster</a>
-  <a href="#photos" data-v="photos">Photos</a>
+  <a href="#roster" data-v="roster">Roster</a>
+  <a href="#photos" data-v="photos" class="member-only">Photos</a>
   <a href="#tryouts" data-v="tryouts" id="nav-tryouts" hidden>Tryouts</a>
   <a href="#scorebook" data-v="scorebook" class="edit-only">Enter game</a>
   <a href="#sheet" data-v="sheet" class="edit-only">Scoresheet</a>
@@ -81,8 +81,8 @@
 
   <section id="v-stats" class="stack" hidden>
     <div class="sec-head"><h2>Season stats</h2>
-      <div class="seg coach-only" role="group" aria-label="Stat type"><button type="button" data-st="bat" aria-pressed="true">Batting</button><button type="button" data-st="pit" aria-pressed="false">Pitching</button><button type="button" data-st="fld" aria-pressed="false">Fielding</button></div></div>
-    <div class="row coach-only"><label class="f">Game<select id="stat-game"><option value="">Whole season</option></select></label></div>
+      <div class="seg stat-players" role="group" aria-label="Stat type"><button type="button" data-st="bat" aria-pressed="true">Batting</button><button type="button" data-st="pit" aria-pressed="false">Pitching</button><button type="button" data-st="fld" aria-pressed="false">Fielding</button></div></div>
+    <div class="row stat-players"><label class="f">Game<select id="stat-game"><option value="">Whole season</option></select></label></div>
     <div class="kpis" id="stat-kpis" hidden></div>
     <div class="tbl-wrap"><table id="stat-table"></table></div>
     <div class="tbl-wrap" id="team-games-wrap" hidden><table id="team-games"></table></div>
@@ -130,7 +130,7 @@
     </details>
     <div class="panel coach-only" id="reveal-panel">
       <h3>Roster posting</h3>
-      <p class="note">The roster is only for signed-in team members. Keep it hidden from parents while you work on it, and post it at a set time. Coaches and scorekeepers always see it. Everyone else sees a countdown until then.</p>
+      <p class="note">Keep the roster hidden while you work on it, and post it at a set time. Coaches and scorekeepers always see it. Everyone else, including the public, sees a countdown until then.</p>
       <div class="row">
         <label class="f">Post roster at<input type="datetime-local" id="rv-at"></label>
         <button type="button" class="primary" id="rv-save">Schedule posting</button>
@@ -255,7 +255,7 @@
     <p class="note" id="ph-note"></p>
     <div class="panel coach-only" id="ph-add">
       <h3>Add photos or video clips</h3>
-      <p class="note">Only upload with the family's permission. Photos tagged Team are public on the site; everything else is for coaches only.</p>
+      <p class="note">Only upload with the family's permission. Nothing here is public: Team photos and videos are for signed-in team families, and clips of one player are for coaches and that player's family.</p>
       <div class="row">
         <input type="file" id="ph-files" accept="image/*,video/*" multiple>
         <label class="f">Game (optional)<select id="ph-game"></select></label>

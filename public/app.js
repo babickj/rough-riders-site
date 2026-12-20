@@ -300,8 +300,10 @@ function renderTeamStats(){
   $("#stat-note").textContent=games.length?"Team totals. Player stats are shared with the coaching staff.":"No stats entered yet.";
 }
 function renderStats(){
-  if(!isCoach){renderTeamStats();return;}
-  $("#team-games-wrap").hidden=true;$("#stat-kpis").hidden=true;
+  // Everyone sees each player's stats. Until 015_public_stats.sql runs, visitors only get team totals.
+  const pub=!isCoach;document.body.classList.toggle("stats-players",!pub||!!Object.keys(S.lines).length);
+  if(pub){renderTeamStats();if(!Object.keys(S.lines).length)return;}
+  else{$("#team-games-wrap").hidden=true;$("#stat-kpis").hidden=true;}
   const sel=$("#stat-game"),cur=sel.value;
   sel.innerHTML=`<option value="">Whole season</option>`+S.games.filter(g=>S.lines[g.id]).sort((a,b)=>b.date.localeCompare(a.date)).map(g=>`<option value="${g.id}">${dParts(g.date).m} ${dParts(g.date).d} ${g.home?"vs":"at"} ${esc(g.opp)}</option>`).join("");
   sel.value=cur;
@@ -531,8 +533,8 @@ async function renderPhotos(){
   $("#ph-tags").innerHTML=chipsHtml(upTags);
   const f=$("#ph-filter"),cur=f.value;
   f.innerHTML=`<option value="">Everything</option><option value="team">Team photos</option><option value="untagged">Not tagged yet</option>`+sortedPlayers().map(p=>`<option value="${p.id}">#${p.num} ${esc(p.name)}</option>`).join("");f.value=cur;
-  if(!isCoach){note.textContent="Team photos. Photos of individual players and video are shared with the coaching staff only.";renderMedia(gal,"team");return;}
-  note.textContent="Photos tagged Team are public. Everything else, including video, is visible to coaches and admins only.";
+  if(!isCoach){note.textContent="Team photos and videos, for families and players on the team. Photos and clips of your own player are on My page.";renderMedia(gal,"team");return;}
+  note.textContent="Anything tagged Team is visible to everyone signed in on the team (parents, players, staff). Photos and clips of one player are for coaches, and for that player's family on their My page. Nothing here is public.";
   renderMedia(gal,f.value);
 }
 $("#ph-filter").addEventListener("change",()=>renderMedia($("#gallery"),$("#ph-filter").value));
@@ -595,7 +597,7 @@ $("#tag-save").onclick=async()=>{
 // ---------- player pages ----------
 let curPlayer=null,curView=null;
 const TOPICS={general:"General",hitting:"Hitting",pitching:"Pitching",fielding:"Fielding",baserunning:"Baserunning",effort:"Effort and attitude"};
-const plink=p=>isCoach?`<a class="pl" href="#player-${p.id}">${esc(p.name)}</a>`:esc(p.name);
+const plink=p=>`<a class="pl" href="#player-${p.id}">${esc(p.name)}</a>`;
 // Every game line for one player: team games plus games played outside the team.
 function playerLines(pid,incOut){
   const out=[];
@@ -1851,13 +1853,13 @@ function route(){
   if(v.startsWith("player-")){curPlayer=v.slice(7);v="player";}
   if(v==="me"){if(myPlayer){curPlayer=myPlayer;v="player";}else v=session?"schedule":"signin";}
   const own=!!(myPlayer&&curPlayer===myPlayer&&!isCoach);
-  if(v==="player"&&TEAM&&!isCoach&&!own)v=session?"roster":"signin";
+  if(v==="player"&&TEAM&&!S.players.some(p=>p.id===curPlayer))v="roster";
   document.body.classList.toggle("viewing-own",v==="player"&&own);
   if(!VIEWS.includes(v))v="schedule";
   if(!TEAM)v="teams";
   else{
     if(!canEdit&&["scorebook","sheet"].includes(v))v="signin";
-    if(v==="roster"&&!role){v="signin";const n=$("#si-state");if(n&&!session)n.textContent="Sign in to see the roster. It's only for families and staff on the team.";}
+    if(v==="photos"&&!role){v="signin";const n=$("#si-state");if(n&&!session)n.textContent="Photos and videos are for team families. Sign in to see them.";}
     if(v==="admin"&&!isAdmin)v=session?"schedule":"signin";
     if(v==="account"&&!session)v="signin";
     if(v==="signin"&&session&&role)v="schedule";
